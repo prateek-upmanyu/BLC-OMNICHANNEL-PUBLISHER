@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+.env
+.env.*
+rendered_*.jpg
+preview_*.jpg

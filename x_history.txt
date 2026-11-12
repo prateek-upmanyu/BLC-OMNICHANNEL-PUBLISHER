@@ -1,0 +1,2 @@
+# BLC X (Twitter) Publication History
+# Format: article_id|title|timestamp_iso
