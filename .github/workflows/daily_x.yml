@@ -1,9 +1,7 @@
 name: BLC X (Twitter) Daily Publisher
 
 on:
-  schedule:
-    - cron: '0 4 * * *' # Exactly 9:30 AM IST (04:00 UTC) Daily
-  workflow_dispatch: # Allows manual trigger anytime from GitHub UI
+  workflow_dispatch: # Exclusively triggered by cron-job.org at exact 9:30 AM IST Daily
 
 permissions:
   contents: write
