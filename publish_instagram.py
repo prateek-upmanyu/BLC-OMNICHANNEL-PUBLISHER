@@ -217,7 +217,13 @@ def post_to_buffer_instagram(token, caption, image_url, dry_run=False):
                         "url": image_url
                     }
                 }
-            ]
+            ],
+            "metadata": {
+                "instagram": {
+                    "type": "post",
+                    "shouldShareToFeed": True
+                }
+            }
         }
     }
 
