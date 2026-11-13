@@ -63,31 +63,77 @@ def get_next_article():
     return None
 
 
+import re
+
+def get_clean_snippet(text, max_len=135):
+    """Extract complete sentences or clean word-boundary snippets without awkward mid-word chops."""
+    sentences = re.split(r'(?<=[.!?])\s+', text)
+    res = ""
+    for s in sentences:
+        if len((res + " " + s).strip()) <= max_len:
+            res = (res + " " + s).strip()
+        else:
+            break
+    if not res:
+        words = text.split()
+        cur = ""
+        for w in words:
+            if len((cur + " " + w).strip()) <= max_len - 3:
+                cur = (cur + " " + w).strip()
+            else:
+                break
+        res = cur + "..."
+    return res
+
+
+def get_clean_sentences(text, max_chars=340):
+    """Extract full sentences up to max_chars for Instagram caption blocks."""
+    sentences = re.split(r'(?<=[.!?])\s+', text)
+    res = ""
+    for s in sentences:
+        if len((res + " " + s).strip()) <= max_chars:
+            res = (res + " " + s).strip()
+        else:
+            break
+    if not res:
+        words = text.split()
+        cur = ""
+        for w in words:
+            if len((cur + " " + w).strip()) <= max_chars - 3:
+                cur = (cur + " " + w).strip()
+            else:
+                break
+        res = cur + "..."
+    return res
+
+
 def format_instagram_caption(article):
-    p1, p2, p3 = article["paragraphs"]
+    p1 = get_clean_sentences(article["paragraphs"][0], 340)
+    p2 = get_clean_sentences(article["paragraphs"][1], 340)
+    p3 = get_clean_sentences(article["paragraphs"][2], 340)
 
     # High-Growth Instagram Format:
     # 1. Opening Hook line (visible before '...more')
-    # 2. Problem breakdown
-    # 3. 3-step solution framework
-    # 4. CTA to Bio
-    # 5. High-relevance growth hashtags
+    # 2. Problem & Diagnosis
+    # 3. Tactical Solution Framework
+    # 4. Conversion CTA to Bio Link
+    # 5. Targeted B2B hashtags
     caption = f"""{article['title']} 📲👇
 
-Most outbound teams lose 80% of their pipeline before placing a single call. Here is the operational breakdown:
+Most outbound calling teams lose high-value deals before placing a single call due to hidden workflow friction. Here is the operational breakdown:
 
 1️⃣ THE REALITY:
-{p1[:200]}...
+{p1}
 
-2️⃣ THE DIAGNOSIS:
-{p2[:200]}...
+2️⃣ THE BOTTLENECK:
+{p2}
 
-3️⃣ THE FIX:
-{p3[:200]}...
+3️⃣ THE HIGH-VELOCITY FIX:
+{p3}
 
 ---
 💡 KEY TAKEAWAY:
-Speed-to-lead and zero audio latency win deals. Stop manual copy-pasting numbers across spreadsheet tabs.
+Speed-to-lead and zero audio latency win deals. Eliminate manual dialing friction and stop copy-pasting numbers from spreadsheet tabs.
 
 📲 Download Bulk Leads Caller free on Android:
 👉 Tap the link in our bio to install free from Google Play Store!
@@ -259,13 +305,8 @@ def main():
     p1 = article["paragraphs"][0]
     p3 = article["paragraphs"][2]
     
-    body_short = p1[:135].strip()
-    if not body_short.endswith("."):
-        body_short += "..."
-
-    takeaway_short = "KEY TAKEAWAY: " + p3[:110].strip()
-    if not takeaway_short.endswith("."):
-        takeaway_short += "..."
+    body_short = get_clean_snippet(p1, 135)
+    takeaway_short = "KEY TAKEAWAY: " + get_clean_snippet(p3, 105)
 
     render_playbook_card(
         badge_text=f"B2B SALES PLAYBOOK #{article['id']}",

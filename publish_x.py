@@ -63,23 +63,48 @@ def get_next_article():
     return None
 
 
+import re
+
+def get_clean_snippet(text, max_len=135):
+    """Extract complete sentences or clean word-boundary snippets without awkward mid-word chops."""
+    sentences = re.split(r'(?<=[.!?])\s+', text)
+    res = ""
+    for s in sentences:
+        if len((res + " " + s).strip()) <= max_len:
+            res = (res + " " + s).strip()
+        else:
+            break
+    if not res:
+        words = text.split()
+        cur = ""
+        for w in words:
+            if len((cur + " " + w).strip()) <= max_len - 3:
+                cur = (cur + " " + w).strip()
+            else:
+                break
+        res = cur + "..."
+    return res
+
+
 def format_x_tweet(article):
     p3 = article["paragraphs"][2]
 
     # High-Growth X Format (Strictly under 280 characters for standard X accounts):
-    # 1. Catchy Title/Problem
-    # 2. 1-line key insight
+    # 1. Clean Title (max 60 chars)
+    # 2. Complete, punchy takeaway sentence
     # 3. Direct Play Store download link
     # 4. Relevant B2B hashtags
-    fix = p3[:90].strip()
-    if not fix.endswith("."):
-        fix += "..."
+    title = article["title"]
+    if len(title) > 60:
+        title = title[:57].strip() + "..."
 
-    tweet = f"""{article['title']}
+    takeaway = get_clean_snippet(p3, 85)
 
-💡 {fix}
+    tweet = f"""{title}
 
-📲 Dial 100+ leads daily from Excel (zero latency):
+💡 {takeaway}
+
+📲 Dial 100+ leads daily from Excel:
 {PLAY_STORE_URL}
 
 #Sales #ColdCalling #B2B"""
@@ -243,13 +268,8 @@ def main():
     p1 = article["paragraphs"][0]
     p3 = article["paragraphs"][2]
     
-    body_short = p1[:135].strip()
-    if not body_short.endswith("."):
-        body_short += "..."
-
-    takeaway_short = "KEY TAKEAWAY: " + p3[:110].strip()
-    if not takeaway_short.endswith("."):
-        takeaway_short += "..."
+    body_short = get_clean_snippet(p1, 135)
+    takeaway_short = "KEY TAKEAWAY: " + get_clean_snippet(p3, 105)
 
     render_playbook_card(
         badge_text=f"B2B SALES PLAYBOOK #{article['id']}",
