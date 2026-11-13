@@ -1,0 +1,48 @@
+name: BLC Dev.to Daily Publisher
+
+on:
+  schedule:
+    - cron: '0 6 * * *' # Exactly 11:30 AM IST (06:00 UTC) Daily
+  workflow_dispatch: # Allows manual trigger anytime from GitHub UI
+
+permissions:
+  contents: write
+
+jobs:
+  publish_devto:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Dev.to Publisher
+        env:
+          DEVTO_API_KEY: ${{ secrets.DEVTO_API_KEY }}
+        run: |
+          python publish_devto.py
+
+      - name: Commit and Push History
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add devto_history.txt
+          if git diff --staged --quiet; then
+            echo "No changes to devto_history.txt to commit."
+          else
+            git commit -m "chore(history): update devto_history.txt [skip ci]"
+            git push
+          fi
