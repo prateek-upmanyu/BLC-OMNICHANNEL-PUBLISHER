@@ -1,3 +1,4 @@
 # BLC Instagram Publication History
 # Format: article_id|title|timestamp_iso
 1|The Speed-to-Lead Fallacy: Why Waiting 1 Hour Drops Conversions by 80%|2026-11-13T15:16:27.300748
+2|The Direct Dial Advantage: Why Switchboards Drain B2B Momentum|2026-11-13T20:20:04.412707
