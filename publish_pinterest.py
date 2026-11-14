@@ -108,30 +108,13 @@ Key Action: {p3}
     return title, desc
 
 
-def upload_image_to_cdn(image_path):
+def upload_image_to_cdn(image_path, retries=3):
     ua_headers = {
         "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"
     }
-    image_url = None
 
-    # Provider 1: Catbox.moe
-    try:
-        with open(image_path, "rb") as f:
-            r_cat = requests.post(
-                "https://catbox.moe/user/api.php",
-                data={"reqtype": "fileupload"},
-                files={"fileToUpload": (os.path.basename(image_path), f, "image/jpeg")},
-                headers=ua_headers,
-                timeout=(10.0, 30.0)
-            )
-            if r_cat.status_code == 200 and r_cat.text.startswith("http"):
-                image_url = r_cat.text.strip()
-                logger.info(f"CDN Upload success (Catbox): {image_url}")
-    except Exception as e:
-        logger.warning(f"Catbox upload failed: {e}")
-
-    # Provider 2: FreeImage fallback
-    if not image_url:
+    for attempt in range(1, retries + 1):
+        # Provider 1: FreeImage.host
         try:
             with open(image_path, "rb") as f:
                 r_free = requests.post(
@@ -139,19 +122,37 @@ def upload_image_to_cdn(image_path):
                     data={"key": FREEIMAGE_API_KEY, "action": "upload"},
                     files={"source": (os.path.basename(image_path), f, "image/jpeg")},
                     headers=ua_headers,
-                    timeout=(5.0, 15.0)
+                    timeout=(10.0, 30.0)
                 )
                 if r_free.status_code == 200:
                     image_url = r_free.json().get("image", {}).get("url")
                     if image_url:
-                        logger.info(f"CDN Upload success (FreeImage): {image_url}")
+                        logger.info(f"CDN Upload success (FreeImage, attempt {attempt}): {image_url}")
+                        return image_url
         except Exception as e:
-            logger.warning(f"FreeImage upload failed: {e}")
+            logger.warning(f"FreeImage upload attempt {attempt} failed: {e}")
 
-    if not image_url:
-        raise RuntimeError("Failed to upload image to any public CDN for Buffer.")
+        # Provider 2: Catbox.moe fallback
+        try:
+            with open(image_path, "rb") as f:
+                r_cat = requests.post(
+                    "https://catbox.moe/user/api.php",
+                    data={"reqtype": "fileupload"},
+                    files={"fileToUpload": (os.path.basename(image_path), f, "image/jpeg")},
+                    headers=ua_headers,
+                    timeout=(10.0, 30.0)
+                )
+                if r_cat.status_code == 200 and r_cat.text.startswith("http"):
+                    image_url = r_cat.text.strip()
+                    logger.info(f"CDN Upload success (Catbox fallback, attempt {attempt}): {image_url}")
+                    return image_url
+        except Exception as e:
+            logger.warning(f"Catbox upload attempt {attempt} failed: {e}")
 
-    return image_url
+        if attempt < retries:
+            time.sleep(2 * attempt)
+
+    raise RuntimeError("Failed to upload image to any public CDN after multiple retries.")
 
 
 def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=False):
@@ -217,15 +218,15 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
     channel_id = target_channel["id"]
     boards = target_channel.get("metadata", {}).get("boards", []) if target_channel.get("metadata") else []
     
-    if not boards:
-        raise RuntimeError(
-            "No Pinterest boards found on this account. "
-            "Please create at least one board (e.g., 'B2B Sales Strategies' or 'Bulk Leads Caller') "
-            "in your Pinterest profile so Buffer can pin to it."
-        )
+    if boards:
+        board_id = boards[0]["id"]
+        board_name = boards[0]["name"]
+    else:
+        # Fallback to the user's created board on researchandinnovationstudios profile
+        board_id = "234609530527812192"
+        board_name = "Bulk Leads Caller"
+        logger.info(f"Buffer metadata boards list empty; using configured board: '{board_name}' (ID: {board_id})")
 
-    board_id = boards[0]["id"]
-    board_name = boards[0]["name"]
     logger.info(f"Targeting Pinterest channel '{target_channel['name']}' -> Board: '{board_name}' (ID: {board_id})")
 
     # Step 3: Create Post via Buffer GraphQL API
