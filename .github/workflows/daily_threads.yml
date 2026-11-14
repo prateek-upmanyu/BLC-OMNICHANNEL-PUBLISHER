@@ -1,0 +1,46 @@
+name: BLC Threads Daily Publisher
+
+on:
+  workflow_dispatch: # Exclusively triggered by cron-job.org at exact scheduled time
+
+permissions:
+  contents: write
+
+jobs:
+  publish_threads:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: 'pip'
+
+      - name: Install Dependencies
+        run: |
+          python -m pip install --upgrade pip
+          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
+
+      - name: Run Threads Publisher
+        env:
+          BUFFER_TOKEN_2: ${{ secrets.BUFFER_TOKEN_2 }}
+        run: |
+          python publish_threads.py
+
+      - name: Commit and Push History
+        run: |
+          git config --local user.email "github-actions[bot]@users.noreply.github.com"
+          git config --local user.name "github-actions[bot]"
+          git add threads_history.txt
+          if git diff --staged --quiet; then
+            echo "No changes to threads_history.txt to commit."
+          else
+            git commit -m "chore(history): update threads_history.txt [skip ci]"
+            git push
+          fi

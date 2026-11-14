@@ -1,0 +1,2 @@
+# BLC Threads Publication History
+# Format: article_id|title|timestamp_iso
