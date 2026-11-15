@@ -1,3 +1,4 @@
 # BLC Dev.to Publication History
 # Format: article_id|title|timestamp_iso
 1|The Speed-to-Lead Fallacy: Why Waiting 1 Hour Drops Conversions by 80%|2026-11-14T06:00:43.418651
+2|The Direct Dial Advantage: Why Switchboards Drain B2B Momentum|2026-11-15T06:00:33.788851
