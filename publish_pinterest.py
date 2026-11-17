@@ -248,7 +248,7 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
         board_name = boards[0]["name"]
     else:
         # Fallback to the user's created board on researchandinnovationstudios profile
-        board_id = "234609530527812192"
+        board_id = "234609530527835644"
         board_name = "Bulk Leads Caller"
         logger.info(f"Buffer metadata boards list empty; using configured board: '{board_name}' (ID: {board_id})")
 
