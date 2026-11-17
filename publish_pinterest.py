@@ -220,6 +220,7 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
                 boards {
                   id
                   name
+                  serviceId
                 }
               }
             }
@@ -244,7 +245,7 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
     boards = target_channel.get("metadata", {}).get("boards", []) if target_channel.get("metadata") else []
     
     if boards:
-        board_id = boards[0]["id"]
+        board_id = boards[0].get("serviceId") or boards[0].get("id")
         board_name = boards[0]["name"]
     else:
         # Fallback to the user's created board on researchandinnovationstudios profile
