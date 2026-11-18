@@ -1,3 +1,4 @@
 # BLC Pinterest Publication History
 # Format: article_id|title|timestamp_iso
 1|The Speed-to-Lead Fallacy: Why Waiting 1 Hour Drops Conversions by 80%|2026-11-18T01:21:16.000000
+2|The Direct Dial Advantage: Why Switchboards Drain B2B Momentum|2026-11-18T15:00:52.655420
