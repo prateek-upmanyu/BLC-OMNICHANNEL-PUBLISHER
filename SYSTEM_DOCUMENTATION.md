@@ -12,18 +12,18 @@ Yahan aapke saare official business accounts aur unke direct public links diye g
 | # | Platform | Handle / Name | Official Profile URL |
 | :---: | :--- | :--- | :--- |
 | **1** | **X (Twitter)** | `@bulkleadscaller` | https://x.com/bulkleadscaller |
-| **2** | **Instagram** | `@bulk.leads.caller` | https://instagram.com/bulk.leads.caller |
-| **3** | **LinkedIn** | `bulk-leads-leads` | https://www.linkedin.com/company/121934837 |
-| **4** | **Threads** | `@bulk.leads.caller` | https://www.threads.net/@bulk.leads.caller |
-| **5** | **Dev.to** | `@bulk_leads_caller` | https://dev.to/bulk_leads_caller |
+| **2** | **Bluesky** | `Bulk Leads Caller` | https://bsky.app/profile/bulkleadscaller.bsky.social |
+| **3** | **Instagram** | `@bulk.leads.caller` | https://instagram.com/bulk.leads.caller |
+| **4** | **LinkedIn** | `bulk-leads-leads` | https://www.linkedin.com/company/121934837 |
+| **5** | **Threads** | `@bulk.leads.caller` | https://www.threads.net/@bulk.leads.caller |
 | **6** | **Pinterest** | `researchandinnovationstudios` | https://www.pinterest.com/researchandinnovationstudios |
-| **7** | **Facebook Page** | *Connecting soon* | *Will appear under researchandinnovationstudios* |
+| **7** | **Facebook Page** | *Connecting soon* | *Standby in Buffer* |
 
 ---
 
 ## 🔑 2. Buffer Accounts & Email Mapping
 
-Buffer ke Free Tier par maximum 3 channels allow hote hain, isliye humne **2 separate Buffer accounts** use karke total 6 channels ko free mein activate kiya hai:
+Buffer ke Free Tier par maximum 3 channels allow hote hain, isliye humne **2 separate Buffer accounts** use karke total 6 active channels ko free mein activate kiya hai:
 
 ```
 ┌────────────────────────────────────────────────────────┐
@@ -43,15 +43,7 @@ Buffer ke Free Tier par maximum 3 channels allow hote hain, isliye humne **2 sep
 ├────────────────────────────────────────────────────────┤
 │  1. Threads Profile     (@bulk.leads.caller)           │
 │  2. Pinterest Profile   (researchandinnovationstudios) │
-│  3. Facebook Page       (Ready on standby)             │
-└────────────────────────────────────────────────────────┘
-
-┌────────────────────────────────────────────────────────┐
-│  DIRECT REST API (No Buffer Needed)                    │
-│  Account: researchandinnovationstudios@gmail.com       │
-│  Secret Name in GitHub: DEVTO_API_KEY                  │
-├────────────────────────────────────────────────────────┤
-│  1. Dev.to Tech Blog    (@bulk_leads_caller)           │
+│  3. Bluesky Profile     (Bulk Leads Caller)            │
 └────────────────────────────────────────────────────────┘
 ```
 
@@ -62,7 +54,7 @@ Buffer ke Free Tier par maximum 3 channels allow hote hain, isliye humne **2 sep
 | Time (IST) | Platform | Target Account | Content Format | Trigger Engine |
 | :--- | :--- | :--- | :--- | :--- |
 | **09:30 AM** | **X (Twitter)** | `@bulkleadscaller` | Micro-punchy tweet (max 236 chars) + Visual Card + Store Link | cron-job `#8853647` |
-| **11:30 AM** | **Dev.to** | `@bulk_leads_caller` | **100% Text-Only** deep-dive article + H3 headers + Store CTA | cron-job `#8858150` |
+| **01:30 PM** | **Bluesky** | `Bulk Leads Caller` | Punchy 300-char thought + Visual Card + Store Link | cron-job `#8898396` |
 | **04:30 PM** | **Threads** | `@bulk.leads.caller` | Conversational 3-bullet breakdown + Visual Card + Store Link | cron-job `#8862585` |
 | **06:30 PM** | **Instagram** | `@bulk.leads.caller` | Visual Card + 3-step structured caption + 15 targeted hashtags | cron-job `#8853648` |
 | **06:35 PM** | **LinkedIn** | `bulk-leads-leads` | 3 rotating pillars (Strategy, Trivia, Quotes) *(100% Untouched)* | cron-jobs `#8514451`, `#8639176`, `#8514442` |
