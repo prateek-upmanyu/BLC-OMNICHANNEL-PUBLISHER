@@ -30,7 +30,7 @@ logger = logging.getLogger("BLC-Bluesky")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILE = os.path.join(BASE_DIR, "bluesky_history.txt")
 BUFFER_TOKEN_2 = (os.environ.get("BUFFER_TOKEN_2") or "").strip().strip('"').strip("'")
-PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
 
 

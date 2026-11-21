@@ -27,7 +27,7 @@ logger = logging.getLogger("BLC-DevTo")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILE = os.path.join(BASE_DIR, "devto_history.txt")
 DEVTO_API_KEY = (os.environ.get("DEVTO_API_KEY") or "").strip().strip('"').strip("'")
-PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
 
 
 def get_posted_ids():

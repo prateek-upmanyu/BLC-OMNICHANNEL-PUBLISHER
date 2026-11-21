@@ -31,7 +31,7 @@ logger = logging.getLogger("BLC-Pinterest")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILE = os.path.join(BASE_DIR, "pinterest_history.txt")
 BUFFER_TOKEN_2 = (os.environ.get("BUFFER_TOKEN_2") or "").strip().strip('"').strip("'")
-PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
 
 
@@ -100,7 +100,7 @@ def format_pinterest_content(article):
 
 Key Action: {p3}
 
-📲 Download Bulk Leads Caller on Google Play Store: Import lead sheets and dial continuously from your Android phone without manual typing! #B2BSales #ColdCalling #SalesTips"""
+📲 Download Bulk Leads Caller: {PLAY_STORE_URL} (Import lead sheets & dial continuously from Android!) #B2BSales #ColdCalling #SalesTips"""
 
     if len(desc) > 490:
         desc = desc[:485].strip() + "..."

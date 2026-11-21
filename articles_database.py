@@ -7,7 +7,7 @@ Platforms: Dev.to, Medium, Substack, Threads, and X (Twitter).
 
 import os
 
-PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
 BANNER_IMAGE_URL = "https://raw.githubusercontent.com/username/BLC-OMNICHANNEL-PUBLISHER/main/assets/blc_master_banner.png"
 
 ARTICLES = [

@@ -30,7 +30,7 @@ logger = logging.getLogger("BLC-Instagram")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILE = os.path.join(BASE_DIR, "instagram_history.txt")
 BUFFER_TOKEN = (os.environ.get("BUFFER_TOKEN") or "").strip().strip('"').strip("'")
-PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
 
 
@@ -136,7 +136,7 @@ Most outbound calling teams lose high-value deals before placing a single call d
 Speed-to-lead and zero audio latency win deals. Eliminate manual dialing friction and stop copy-pasting numbers from spreadsheet tabs.
 
 📲 Download Bulk Leads Caller free on Android:
-👉 Tap the link in our bio to install free from Google Play Store!
+👉 Get it here: https://linkface.in/bulkleadscaller (or tap link in bio)
 
 .
 .
