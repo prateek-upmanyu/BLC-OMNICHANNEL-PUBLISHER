@@ -2,3 +2,4 @@
 # Format: article_id|title|timestamp_iso
 1|The Speed-to-Lead Fallacy: Why Waiting 1 Hour Drops Conversions by 80%|2026-11-19T16:40:59.000000
 2|The Direct Dial Advantage: Why Switchboards Drain B2B Momentum|2026-11-20T08:00:53.466113
+3|The First Seven Seconds: How to Hook High-Level B2B Buyers Instantly|2026-11-21T08:00:51.506601
