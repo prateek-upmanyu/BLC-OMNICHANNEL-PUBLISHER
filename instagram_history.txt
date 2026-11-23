@@ -11,3 +11,4 @@
 9|Navigating Gatekeepers Without Deception or Gimmicks|2026-11-20T13:00:59.968963
 10|The Perils of VoIP Latency in Fast-Paced Cold Outreach|2026-11-21T13:00:51.405864
 11|Double-Dialing: Strategic Follow-Up vs Aggressive Intrusion|2026-11-22T13:00:51.702395
+12|Why Your Follow-Up Cadence Is Leaking Qualified Pipeline|2026-11-23T13:00:55.472362
