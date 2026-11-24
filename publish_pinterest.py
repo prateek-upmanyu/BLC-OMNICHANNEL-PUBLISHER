@@ -186,7 +186,7 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
         logger.info("[PINTEREST] [DRY RUN / SIMULATION MODE] (NO LIVE POST SENT)")
         logger.info(f"Target Channel: Pinterest Business Profile")
         logger.info(f"Pin Title: {pin_title}")
-        logger.info(f"Destination URL: {LINKFACE_URL}")
+        logger.info(f"Destination URL: {PLAY_STORE_URL}")
         logger.info(f"Attached Image: {image_url}")
         logger.info(f"Pin Description: {len(pin_desc)} chars")
         return "dry_run_success"
