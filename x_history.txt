@@ -12,3 +12,4 @@
 10|The Perils of VoIP Latency in Fast-Paced Cold Outreach|2026-11-21T04:00:51.842306
 11|Double-Dialing: Strategic Follow-Up vs Aggressive Intrusion|2026-11-22T04:00:45.008808
 12|Why Your Follow-Up Cadence Is Leaking Qualified Pipeline|2026-11-23T04:00:47.065392
+13|Cold Calling on Mobile vs Desktop Softphones: The Real Latency Test|2026-11-24T04:00:43.084541
