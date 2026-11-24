@@ -31,7 +31,8 @@ logger = logging.getLogger("BLC-Pinterest")
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 HISTORY_FILE = os.path.join(BASE_DIR, "pinterest_history.txt")
 BUFFER_TOKEN_2 = (os.environ.get("BUFFER_TOKEN_2") or "").strip().strip('"').strip("'")
-PLAY_STORE_URL = "https://linkface.in/bulkleadscaller"
+PLAY_STORE_URL = "https://play.google.com/store/apps/details?id=ristud.bulkleadscaller"
+LINKFACE_URL = "https://linkface.in/bulkleadscaller"
 FREEIMAGE_API_KEY = "6d207e02198a847aa98d0a2a901485a5"
 
 
@@ -100,7 +101,7 @@ def format_pinterest_content(article):
 
 Key Action: {p3}
 
-📲 Download Bulk Leads Caller: {PLAY_STORE_URL} (Import lead sheets & dial continuously from Android!) #B2BSales #ColdCalling #SalesTips"""
+📲 Download Bulk Leads Caller: {LINKFACE_URL} (Import lead sheets & dial continuously from Android!) #B2BSales #ColdCalling #SalesTips"""
 
     if len(desc) > 490:
         desc = desc[:485].strip() + "..."
@@ -185,7 +186,7 @@ def post_to_buffer_pinterest(token, pin_title, pin_desc, image_url, dry_run=Fals
         logger.info("[PINTEREST] [DRY RUN / SIMULATION MODE] (NO LIVE POST SENT)")
         logger.info(f"Target Channel: Pinterest Business Profile")
         logger.info(f"Pin Title: {pin_title}")
-        logger.info(f"Destination URL: {PLAY_STORE_URL}")
+        logger.info(f"Destination URL: {LINKFACE_URL}")
         logger.info(f"Attached Image: {image_url}")
         logger.info(f"Pin Description: {len(pin_desc)} chars")
         return "dry_run_success"
