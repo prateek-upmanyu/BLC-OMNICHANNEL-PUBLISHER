@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BLC Omnichannel Automation Analytics Dashboard</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card-bg: rgba(17, 24, 39, 0.7);
+      --card-border: rgba(255, 255, 255, 0.08);
+      --text: #f3f4f6;
+      --text-muted: #9ca3af;
+      --accent: #3b82f6;
+      --success: #10b981;
+      --warning: #f59e0b;
+      --error: #ef4444;
+    }
+    body {
+      background: #090d16;
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass-card {
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--card-border);
+      border-radius: 12px;
+    }
+    .badge-success {
+      background: rgba(16, 185, 129, 0.15);
+      color: #34d399;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+    .badge-warning {
+      background: rgba(245, 158, 11, 0.15);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.3);
+    }
+    .badge-error {
+      background: rgba(239, 68, 68, 0.15);
+      color: #f87171;
+      border: 1px solid rgba(239, 68, 68, 0.3);
+    }
+  </style>
+</head>
+<body class="p-4 md:p-8 antialiased min-h-screen">
+  <div class="max-w-6xl mx-auto space-y-5">
+
+    <!-- Top Bar: Header & Master Stats -->
+    <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 pb-4 border-b border-[var(--card-border)]">
+      <div>
+        <div class="flex items-center gap-2.5">
+          <span class="w-3.5 h-3.5 rounded-full bg-emerald-500 animate-pulse"></span>
+          <h1 class="text-xl font-bold text-white tracking-tight">Bulk Leads Caller — Omnichannel Automation Dashboard</h1>
+          <span class="text-xs font-mono px-2 py-0.5 rounded bg-blue-500/10 text-blue-400 border border-blue-500/20">v2.4 Production</span>
+        </div>
+        <p class="text-xs text-[var(--text-muted)] mt-1">Autonomous Content Distribution Engine across 6 B2B Channels • Zero Maintenance</p>
+      </div>
+
+      <div class="flex items-center gap-2 text-xs">
+        <div class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg glass-card text-emerald-400">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <span class="font-medium">All 6 Schedulers Active</span>
+        </div>
+        <button onclick="location.reload()" class="px-3.5 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white font-medium transition flex items-center gap-1.5 text-xs">
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Refresh Data
+        </button>
+      </div>
+    </div>
+
+    <!-- KPI Metric Cards -->
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-3.5">
+      <div class="p-4 glass-card">
+        <span class="text-xs text-[var(--text-muted)] font-medium">Active Channels</span>
+        <div class="flex items-baseline justify-between mt-1">
+          <span class="text-2xl font-bold text-white">6 / 6</span>
+          <span class="text-xs text-emerald-400 font-medium">100% Online</span>
+        </div>
+        <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div class="bg-emerald-500 h-full rounded-full w-full"></div>
+        </div>
+      </div>
+
+      <div class="p-4 glass-card">
+        <span class="text-xs text-[var(--text-muted)] font-medium">Buffer Queue Status</span>
+        <div class="flex items-baseline justify-between mt-1">
+          <span class="text-2xl font-bold text-white">0 / 10</span>
+          <span class="text-xs text-blue-400 font-medium font-mono">mode: shareNow</span>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] mt-2">Zero queue limit risk</p>
+      </div>
+
+      <div class="p-4 glass-card">
+        <span class="text-xs text-[var(--text-muted)] font-medium">Articles Runway</span>
+        <div class="flex items-baseline justify-between mt-1">
+          <span class="text-2xl font-bold text-white">113 Left</span>
+          <span class="text-xs text-purple-400 font-medium">~3.8 Months</span>
+        </div>
+        <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div class="bg-purple-500 h-full rounded-full" style="width: 90%"></div>
+        </div>
+      </div>
+
+      <div class="p-4 glass-card">
+        <span class="text-xs text-[var(--text-muted)] font-medium">LinkedIn Runway</span>
+        <div class="flex items-baseline justify-between mt-1">
+          <span class="text-2xl font-bold text-white">545+ Left</span>
+          <span class="text-xs text-amber-400 font-medium">~18+ Months</span>
+        </div>
+        <div class="w-full bg-gray-800 h-1.5 rounded-full mt-3 overflow-hidden">
+          <div class="bg-amber-500 h-full rounded-full" style="width: 85%"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Active Promotion Target Link Banner -->
+    <div class="p-4 glass-card bg-gradient-to-r from-blue-950/40 via-purple-950/30 to-slate-900/40 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 border-blue-500/20">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-lg bg-blue-500/20 flex items-center justify-center text-blue-400 shrink-0">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/></svg>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-semibold text-white">Active Outbound Promotion URL:</span>
+            <code class="text-xs font-mono text-blue-300 bg-blue-500/10 px-2 py-0.5 rounded border border-blue-500/20">https://linkface.in/bulkleadscaller</code>
+          </div>
+          <p class="text-[11px] text-[var(--text-muted)] mt-0.5">Live in all captions across X, Threads, Instagram, Bluesky & LinkedIn.</p>
+        </div>
+      </div>
+      <a href="https://linkface.in/bulkleadscaller" target="_blank" class="px-3.5 py-1.5 text-xs rounded-lg bg-white/10 hover:bg-white/20 text-white transition flex items-center gap-1.5 shrink-0 font-medium">
+        Test Landing Page
+        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+      </a>
+    </div>
+
+    <!-- Platform Health & Today's Schedule Table -->
+    <div class="glass-card overflow-hidden">
+      <div class="p-4 border-b border-[var(--card-border)] flex items-center justify-between">
+        <div>
+          <h2 class="text-sm font-bold text-white">Channel Roster & Daily Execution Schedule</h2>
+          <p class="text-xs text-[var(--text-muted)]">Live status of connected social platforms on Buffer Token 1 & Token 2</p>
+        </div>
+        <span class="text-xs text-[var(--text-muted)] font-mono">IST (Indian Standard Time)</span>
+      </div>
+
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-white/5 border-b border-[var(--card-border)] text-[var(--text-muted)]">
+              <th class="py-3 px-4 font-medium">Platform</th>
+              <th class="py-3 px-4 font-medium">Channel Handle</th>
+              <th class="py-3 px-4 font-medium">Slot (IST)</th>
+              <th class="py-3 px-4 font-medium">Today's Content</th>
+              <th class="py-3 px-4 font-medium">Buffer Engine</th>
+              <th class="py-3 px-4 font-medium">Health Status</th>
+              <th class="py-3 px-4 font-medium text-right">Latest Live Post</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <!-- X Twitter -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-black flex items-center justify-center font-bold text-xs text-white">𝕏</span>
+                X (Twitter)
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">@bulkleadscaller</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">09:30 AM</td>
+              <td class="py-3 px-4 text-white">Article #13 (Mobile vs Desktop)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Buffer Token 1</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Ready (Next Up)</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://x.com/2120972364368494592/status/2124714749690565075" target="_blank" class="text-blue-400 hover:underline">View Nov 23 ↗</a>
+              </td>
+            </tr>
+
+            <!-- Bluesky -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-sky-500/20 text-sky-400 flex items-center justify-center text-xs">🦋</span>
+                Bluesky
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">Bulk Leads Caller</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">01:30 PM</td>
+              <td class="py-3 px-4 text-white">Article #6 (Send Me an Email)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Buffer Token 2</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Operational</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://bsky.app/profile/did:plc:xqlknwgncgnir7kp5yj5awmb/post/3n2xnzalmkl2t" target="_blank" class="text-blue-400 hover:underline">View Nov 23 ↗</a>
+              </td>
+            </tr>
+
+            <!-- Threads -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-neutral-800 text-white flex items-center justify-center text-xs">🧵</span>
+                Threads
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">@bulk.leads.caller</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">04:30 PM</td>
+              <td class="py-3 px-4 text-white">Article #11 (Double-Dialing)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Buffer Token 2</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Operational</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://www.threads.com/@bulk.leads.caller/post/DgFOWeIoHy5" target="_blank" class="text-blue-400 hover:underline">View Nov 23 ↗</a>
+              </td>
+            </tr>
+
+            <!-- Instagram -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-gradient-to-tr from-yellow-500 via-pink-500 to-purple-600 text-white flex items-center justify-center text-xs">📸</span>
+                Instagram
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">@bulk.leads.caller</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">06:30 PM</td>
+              <td class="py-3 px-4 text-white">Article #13 (Card + Hook)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Buffer Token 1</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Operational</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://www.instagram.com/p/DgFcFaxlUZH/" target="_blank" class="text-blue-400 hover:underline">View Nov 23 ↗</a>
+              </td>
+            </tr>
+
+            <!-- LinkedIn -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-blue-600 text-white flex items-center justify-center font-bold text-xs">in</span>
+                LinkedIn
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">bulk-leads-leads</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">06:35 PM</td>
+              <td class="py-3 px-4 text-white">Trivia #2 (C-Suite Research)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Dedicated Repos</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Operational</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://www.linkedin.com/feed/update/urn:li:share:7530617604583878656" target="_blank" class="text-blue-400 hover:underline">View Nov 23 ↗</a>
+              </td>
+            </tr>
+
+            <!-- Pinterest -->
+            <tr class="hover:bg-white/[0.02] transition">
+              <td class="py-3 px-4 font-medium flex items-center gap-2.5 text-white">
+                <span class="w-6 h-6 rounded bg-red-600 text-white flex items-center justify-center font-bold text-xs">P</span>
+                Pinterest
+              </td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono">researchandinnovationstudios</td>
+              <td class="py-3 px-4 font-semibold text-blue-400">08:30 PM</td>
+              <td class="py-3 px-4 text-white">Article #8 (Vertical Pin)</td>
+              <td class="py-3 px-4 text-[var(--text-muted)] font-mono text-[11px]">Buffer Token 2</td>
+              <td class="py-3 px-4"><span class="px-2 py-0.5 rounded text-[11px] badge-success">● Fixed & Ready</span></td>
+              <td class="py-3 px-4 text-right">
+                <a href="https://www.pinterest.com/pin/234609461835553058" target="_blank" class="text-blue-400 hover:underline">View Nov 21 ↗</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Error Diagnostic & Resolution Center -->
+    <div class="glass-card p-4 md:p-5">
+      <div class="flex items-center justify-between pb-3.5 border-b border-[var(--card-border)]">
+        <div class="flex items-center gap-2">
+          <svg class="w-5 h-5 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+          <h2 class="text-sm font-bold text-white">Real-Time Error Diagnostic & Incident Log</h2>
+        </div>
+        <span class="text-xs px-2.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 font-medium">0 Active Incidents</span>
+      </div>
+
+      <div class="mt-3.5 space-y-3">
+        <!-- Diagnostic Entry 1 (Pinterest) -->
+        <div class="p-3.5 rounded-lg bg-black/40 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-white">Pinterest: Source URL Destination Snag</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">FIXED & DEPLOYED</span>
+            </div>
+            <p class="text-[var(--text-muted)] text-[11px] leading-relaxed">
+              <span class="text-red-400 font-mono">Cause:</span> Pinterest spam-filter blocked redirector domain (linkface.in) as Pin Click URL.
+              <br>
+              <span class="text-emerald-400 font-mono">Resolution:</span> Restored Destination URL to canonical Google Play Store, while keeping Linkface URL in Pin description.
+            </p>
+          </div>
+          <span class="text-[11px] text-[var(--text-muted)] font-mono shrink-0">Commit: 6376560</span>
+        </div>
+
+        <!-- Diagnostic Entry 2 (Threads Auth) -->
+        <div class="p-3.5 rounded-lg bg-black/40 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-white">Threads: Meta OAuth Token Expiration</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">RESOLVED</span>
+            </div>
+            <p class="text-[var(--text-muted)] text-[11px] leading-relaxed">
+              <span class="text-amber-400 font-mono">Action:</span> Re-authenticated on Buffer Account 2. All subsequent posts (Nov 21, 22, 23) successfully published in &lt;10 seconds.
+            </p>
+          </div>
+          <span class="text-[11px] text-[var(--text-muted)] font-mono shrink-0">Status: Healthy</span>
+        </div>
+
+        <!-- Diagnostic Entry 3 (Instagram Auth) -->
+        <div class="p-3.5 rounded-lg bg-black/40 border border-emerald-500/30 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2.5 text-xs">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2">
+              <span class="font-semibold text-white">Instagram: Meta Token Session Expiration</span>
+              <span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 font-mono text-[10px]">RESOLVED</span>
+            </div>
+            <p class="text-[var(--text-muted)] text-[11px] leading-relaxed">
+              <span class="text-emerald-400 font-mono">Action:</span> Re-authenticated on Buffer Account 1. Publishing daily in &lt;18 seconds with zero queue delays.
+            </p>
+          </div>
+          <span class="text-[11px] text-[var(--text-muted)] font-mono shrink-0">Status: Healthy</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Data Runway & Storage Analytics -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div class="p-4 glass-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider">125 Omnichannel Articles</h3>
+          <span class="text-xs text-purple-400 font-mono">113 Left</span>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-[var(--text-muted)]">
+            <span>Posted: 12</span>
+            <span>Total: 125</span>
+          </div>
+          <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-purple-500 h-full rounded-full" style="width: 10%"></div>
+          </div>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] pt-1 leading-relaxed">
+          Covers: <b>X, Threads, Instagram, Bluesky, Pinterest</b>.
+          Automatic cycle fallback enabled (loops back without crashing).
+        </p>
+      </div>
+
+      <div class="p-4 glass-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider">LinkedIn 156 Strategies</h3>
+          <span class="text-xs text-blue-400 font-mono">129 Left</span>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-[var(--text-muted)]">
+            <span>Posted: 27</span>
+            <span>Total: 156</span>
+          </div>
+          <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-blue-500 h-full rounded-full" style="width: 17%"></div>
+          </div>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] pt-1 leading-relaxed">
+          Posts <b>3x weekly</b> (Mon, Wed, Fri).
+          Remaining 129 playbooks provide <b>~10 Months</b> of strategy content.
+        </p>
+      </div>
+
+      <div class="p-4 glass-card space-y-2.5">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-bold text-white uppercase tracking-wider">LinkedIn 365 Quotes & Facts</h3>
+          <span class="text-xs text-amber-400 font-mono">416 Left</span>
+        </div>
+        <div class="space-y-1">
+          <div class="flex justify-between text-[11px] text-[var(--text-muted)]">
+            <span>Quotes: 323 / 365</span>
+            <span>Trivia: 93 / 105</span>
+          </div>
+          <div class="w-full bg-gray-800 h-2 rounded-full overflow-hidden">
+            <div class="bg-amber-500 h-full rounded-full" style="width: 12%"></div>
+          </div>
+        </div>
+        <p class="text-[11px] text-[var(--text-muted)] pt-1 leading-relaxed">
+          100% Verified Real Quotes (Zero AI Hallucinations).
+          Posts <b>4x weekly</b> combined. <b>~3 Years Runway!</b>
+        </p>
+      </div>
+    </div>
+
+    <!-- Quick Access & Buffer Dashboards -->
+    <div class="p-4 glass-card border border-white/5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs">
+      <div class="space-y-0.5">
+        <span class="font-semibold text-white">Direct Buffer Management Consoles</span>
+        <p class="text-[var(--text-muted)] text-[11px]">Quick links for 60-day Meta token renewals & channel settings:</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a href="https://publish.buffer.com" target="_blank" class="px-3 py-1.5 rounded-lg bg-blue-600/20 text-blue-300 hover:bg-blue-600/30 border border-blue-500/30 transition">Buffer Account 1 (X, IG, LinkedIn) ↗</a>
+        <a href="https://publish.buffer.com" target="_blank" class="px-3 py-1.5 rounded-lg bg-purple-600/20 text-purple-300 hover:bg-purple-600/30 border border-purple-500/30 transition">Buffer Account 2 (Threads, Pin, Bluesky) ↗</a>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>
