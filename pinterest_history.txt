@@ -10,3 +10,4 @@
 8|Pattern Interrupts That Actually Work in Modern B2B Cold Outreach|2026-11-24T15:00:51.815989
 9|Navigating Gatekeepers Without Deception or Gimmicks|2026-11-25T15:00:58.111776
 10|The Perils of VoIP Latency in Fast-Paced Cold Outreach|2026-11-26T15:00:49.634201
+11|Double-Dialing: Strategic Follow-Up vs Aggressive Intrusion|2026-11-27T15:00:50.476725
