@@ -15,3 +15,4 @@
 13|Cold Calling on Mobile vs Desktop Softphones: The Real Latency Test|2026-11-29T15:00:50.359422
 14|How to Read Prospect Micro-Hesitations Over the Phone|2026-12-01T15:00:52.515036
 15|The 'No Problem' Trap: Ending Sales Calls Decisively|2026-12-02T15:00:55.813886
+16|Time-Blocking Prospecting Sprints for Peak Conversational Energy|2026-12-03T15:01:00.431452
