@@ -22,3 +22,4 @@
 20|Scripted vs Unscripted: The Modern Framework Approach|2026-12-01T04:00:44.611294
 21|Building a 15-Second Voicemail That Actually Gets Returned|2026-12-02T04:00:54.194872
 22|How to Prospect When You Don't Have an Enterprise SaaS Stack|2026-12-03T04:00:47.474043
+23|Why Solo Founders Must Personally Dial Their First 100 Prospects|2026-12-04T04:00:42.250216
