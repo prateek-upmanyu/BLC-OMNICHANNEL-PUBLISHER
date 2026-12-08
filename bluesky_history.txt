@@ -19,3 +19,4 @@
 17|The Economics of Missed Inbound Callbacks|2026-12-05T08:00:44.972654
 18|Cold Outreach in High-Growth Emerging Markets: The India & APAC Playbook|2026-12-06T08:00:47.928471
 19|Overcoming Call Reluctance: The 3-Dial Warmup Technique|2026-12-07T08:00:48.665502
+20|Scripted vs Unscripted: The Modern Framework Approach|2026-12-08T08:01:03.951031
