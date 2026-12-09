@@ -24,3 +24,4 @@
 22|How to Prospect When You Don't Have an Enterprise SaaS Stack|2026-12-03T13:00:57.399691
 23|Why Solo Founders Must Personally Dial Their First 100 Prospects|2026-12-05T13:00:59.466091
 24|Turning a Knee-Jerk 'Not Interested' into a Discovery Dialogue|2026-12-08T13:01:00.699779
+25|The Friction Cost of Copy-Pasting Phone Numbers Across Tabs|2026-12-09T13:01:05.177547
