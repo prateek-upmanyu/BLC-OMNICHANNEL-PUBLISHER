@@ -55,14 +55,21 @@ def upload_to_github_cdn(image_path, prefix="card"):
         "content": b64_content,
     }
 
-    r = requests.put(api_url, headers=headers, json=payload, timeout=30.0)
-    if r.status_code in (200, 201):
-        download_url = r.json().get("content", {}).get("download_url")
-        if download_url and verify_image_url(download_url):
-            logger.info(f"CDN Upload success (GitHub Raw CDN): {download_url}")
-            return download_url
-    else:
-        logger.warning(f"GitHub Raw CDN returned {r.status_code}: {r.text[:150]}")
+    r = None
+    for attempt in range(1, 4):
+        r = requests.put(api_url, headers=headers, json=payload, timeout=30.0)
+        if r.status_code in (200, 201):
+            download_url = r.json().get("content", {}).get("download_url")
+            if download_url and verify_image_url(download_url):
+                logger.info(f"CDN Upload success (GitHub Raw CDN): {download_url}")
+                return download_url
+        elif r.status_code == 409 and attempt < 3:
+            logger.warning(f"GitHub Raw CDN 409 conflict (attempt {attempt}), retrying...")
+            time.sleep(2 * attempt)
+            continue
+        else:
+            logger.warning(f"GitHub Raw CDN returned {r.status_code}: {r.text[:150]}")
+            break
     return None
 
 
