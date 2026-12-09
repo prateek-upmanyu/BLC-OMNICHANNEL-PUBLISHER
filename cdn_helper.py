@@ -149,7 +149,7 @@ def upload_image_to_cdn(image_path, prefix="card", retries=2):
 
 def buffer_graphql_request(token, query, variables=None, timeout=45.0, retries=2):
     """Execute a Buffer GraphQL request with extended timeout and transient-error retries."""
-    url = "https://api.buffer.com/1/graphql"
+    url = "https://api.buffer.com"
     headers = {
         "Authorization": f"Bearer {token}",
         "Content-Type": "application/json",
