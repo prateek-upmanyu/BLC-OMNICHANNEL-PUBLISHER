@@ -30,6 +30,7 @@ jobs:
       - name: Run Bluesky Publisher
         env:
           BUFFER_TOKEN_2: ${{ secrets.BUFFER_TOKEN_2 }}
+          CDN_GH_TOKEN: ${{ secrets.CDN_GH_TOKEN }}
         run: |
           python publish_bluesky.py
 

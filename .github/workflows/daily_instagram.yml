@@ -30,6 +30,7 @@ jobs:
       - name: Run Instagram Publisher
         env:
           BUFFER_TOKEN: ${{ secrets.BUFFER_TOKEN }}
+          CDN_GH_TOKEN: ${{ secrets.CDN_GH_TOKEN }}
         run: |
           python publish_instagram.py
 
