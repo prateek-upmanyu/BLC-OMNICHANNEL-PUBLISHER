@@ -21,3 +21,4 @@
 19|Overcoming Call Reluctance: The 3-Dial Warmup Technique|2026-12-07T08:00:48.665502
 20|Scripted vs Unscripted: The Modern Framework Approach|2026-12-08T08:01:03.951031
 21|Building a 15-Second Voicemail That Actually Gets Returned|2026-12-09T11:20:04.149877
+22|How to Prospect When You Don't Have an Enterprise SaaS Stack|2026-12-10T08:00:51.186649
