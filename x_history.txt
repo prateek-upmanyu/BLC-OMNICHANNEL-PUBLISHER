@@ -29,3 +29,4 @@
 27|The Art of the Micro-Commitment on High-Volume Outreach|2026-12-08T04:00:47.027222
 28|Managing SDR Mental Fatigue During Intensive Cold Calling Campaigns|2026-12-09T11:21:14.674619
 29|Why Excel and Google Sheets Are Great Lead Sources When Dialed Fast|2026-12-10T04:00:42.308140
+30|The Psychology of Calling Prospects on Their Local Time Zones|2026-12-11T04:00:44.980643
