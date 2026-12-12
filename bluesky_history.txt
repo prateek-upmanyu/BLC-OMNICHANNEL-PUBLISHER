@@ -23,3 +23,4 @@
 21|Building a 15-Second Voicemail That Actually Gets Returned|2026-12-09T11:20:04.149877
 22|How to Prospect When You Don't Have an Enterprise SaaS Stack|2026-12-10T08:00:51.186649
 23|Why Solo Founders Must Personally Dial Their First 100 Prospects|2026-12-11T08:00:51.537697
+24|Turning a Knee-Jerk 'Not Interested' into a Discovery Dialogue|2026-12-12T08:00:49.172350
