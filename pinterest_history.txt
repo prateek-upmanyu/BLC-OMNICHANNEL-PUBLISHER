@@ -27,3 +27,4 @@
 25|The Friction Cost of Copy-Pasting Phone Numbers Across Tabs|2026-12-12T15:00:51.724336
 26|Designing a Tier-1 Account Cold Calling Blitz|2026-12-13T15:00:51.561414
 27|The Art of the Micro-Commitment on High-Volume Outreach|2026-12-14T15:01:14.821322
+28|Managing SDR Mental Fatigue During Intensive Cold Calling Campaigns|2026-12-16T15:01:14.685814
