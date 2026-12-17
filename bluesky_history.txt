@@ -28,3 +28,4 @@
 26|Designing a Tier-1 Account Cold Calling Blitz|2026-12-14T08:00:50.255987
 27|The Art of the Micro-Commitment on High-Volume Outreach|2026-12-15T08:01:00.683914
 28|Managing SDR Mental Fatigue During Intensive Cold Calling Campaigns|2026-12-16T08:00:48.695714
+29|Why Excel and Google Sheets Are Great Lead Sources When Dialed Fast|2026-12-17T08:00:57.142285
