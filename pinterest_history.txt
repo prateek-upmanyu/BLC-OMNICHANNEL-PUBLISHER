@@ -30,3 +30,4 @@
 28|Managing SDR Mental Fatigue During Intensive Cold Calling Campaigns|2026-12-16T15:01:14.685814
 29|Why Excel and Google Sheets Are Great Lead Sources When Dialed Fast|2026-12-17T15:00:55.965884
 30|The Psychology of Calling Prospects on Their Local Time Zones|2026-12-18T15:01:02.893550
+31|How to Handle 'We Already Work with Competitor X'|2026-12-19T15:00:58.827629
