@@ -124,8 +124,8 @@ def post_to_buffer_bluesky(token, post_text, image_url, dry_run=False):
 
     # Step 1: Query Organization
     q_org = {"query": "query { account { organizations { id name } } }"}
-    r_org = requests.post(url, headers=headers, json=q_org, timeout=10.0)
-    org_data = r_org.json()
+    r_org_json = buffer_graphql_request(token, q_org['query'], timeout=45.0, retries=2)
+    org_data = r_org_json
     orgs = org_data.get("data", {}).get("account", {}).get("organizations", [])
     if not orgs:
         raise RuntimeError("No organizations found in Buffer account.")
@@ -145,8 +145,8 @@ def post_to_buffer_bluesky(token, post_text, image_url, dry_run=False):
         """,
         "variables": {"input": {"organizationId": org_id}}
     }
-    r_chan = requests.post(url, headers=headers, json=q_chan, timeout=10.0)
-    channels = r_chan.json().get("data", {}).get("channels", [])
+    r_chan_json = buffer_graphql_request(token, q_chan['query'], variables=q_chan['variables'], timeout=45.0, retries=2)
+    channels = r_chan_json.get("data", {}).get("channels", [])
     
     target_channel = None
     for c in channels:
