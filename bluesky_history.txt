@@ -33,3 +33,4 @@
 31|How to Handle 'We Already Work with Competitor X'|2026-12-19T08:00:52.510426
 32|The Power of the 15-Minute Daily Debrief for Outbound Teams|2026-12-20T08:00:55.592907
 33|Multi-Touch Cadence: Pairing Direct Dials with Instant WhatsApp Follow-Ups|2026-12-21T08:00:55.553481
+34|The Hidden Drain of Manual Dialing on SDR Motivation|2026-12-23T08:01:19.388019
