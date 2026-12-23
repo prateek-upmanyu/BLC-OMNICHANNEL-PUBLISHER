@@ -170,8 +170,11 @@ def buffer_graphql_request(token, query, variables=None, timeout=45.0, retries=2
         try:
             res = requests.post(url, headers=headers, json=payload, timeout=timeout)
             res.raise_for_status()
-            return res.json()
-        except requests.exceptions.RequestException as e:
+            data = res.json()
+            if isinstance(data, dict) and data.get("data") is None and data.get("errors"):
+                raise RuntimeError(f"Buffer GraphQL returned null data with errors: {data.get('errors')}")
+            return data
+        except Exception as e:
             last_err = e
             logger.warning(f"Buffer GraphQL attempt {attempt} failed: {e}")
             if attempt <= retries:
